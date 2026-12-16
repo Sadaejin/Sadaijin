@@ -76,7 +76,7 @@
             box-sizing: border-box;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            cursor: none; /* Hide default cursor for custom magnetic cursor */
+            cursor: none; 
         }
 
         body {
@@ -105,9 +105,7 @@
             max-width: 100%;
         }
 
-        /* ==========================================================================
-           CUSTOM MAGNETIC CURSOR
-           ========================================================================== */
+    
         .cursor {
             position: fixed;
             top: 0;
@@ -136,7 +134,7 @@
             transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
         }
 
-        /* Hover States for Cursor */
+        
         .cursor.active {
             width: 0;
             height: 0;
@@ -150,9 +148,7 @@
             border-color: var(--text-main);
         }
 
-        /* ==========================================================================
-           LAYOUT & UTILITIES
-           ========================================================================== */
+        
         .container {
             max-width: var(--container-width);
             margin: 0 auto;
@@ -206,9 +202,7 @@
         .link-arrow svg { transition: transform var(--transition); }
         .link-arrow:hover svg { transform: translate(4px, -4px); }
 
-        /* ==========================================================================
-           NAVIGATION
-           ========================================================================== */
+        
         nav {
             position: fixed;
             top: 0;
@@ -284,9 +278,7 @@
 
         .btn-icon:hover { background: var(--hover-bg); }
 
-        /* ==========================================================================
-           HERO SECTION (3D PARTICLE SIMULATION)
-           ========================================================================== */
+        
         .hero-section {
             position: relative;
             width: 100vw;
@@ -336,9 +328,7 @@
             color: var(--text-muted);
         }
 
-        /* ==========================================================================
-           SECTIONS & GRID
-           ========================================================================== */
+    
         .intro-section {
             padding-top: 120px;
             position: relative;
@@ -489,9 +479,6 @@
             color: var(--text-muted);
         }
 
-        /* ==========================================================================
-           FOOTER
-           ========================================================================== */
         footer {
             padding: 80px 0 0 0;
             color: var(--text-muted);
@@ -573,9 +560,7 @@
             transition: -webkit-text-stroke 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* ==========================================================================
-           ANIMATIONS (Scroll Reveal & Party Mode)
-           ========================================================================== */
+        
         .reveal {
             opacity: 0;
             transform: translateY(20px);
@@ -630,11 +615,11 @@
 </head>
 <body>
 
-    <!-- CUSTOM CURSOR DOM ELEMENTS -->
+    
     <div class="cursor" id="cursor"></div>
     <div class="cursor-follower" id="cursor-follower"></div>
 
-    <!-- NAVIGATION -->
+    
     <nav>
         <a href="#" class="nav-logo">
             <div class="logo-mark"></div>
@@ -650,7 +635,7 @@
         </div>
     </nav>
 
-    <!-- SECTION 00: HERO (3D SIMULATION) -->
+    
     <section class="hero-section" id="home">
         <canvas id="hero-particle-sim"></canvas>
         <div class="hero-content reveal">
@@ -659,7 +644,6 @@
         </div>
     </section>
 
-    <!-- SECTION 01: HERO / ABOUT -->
     <section class="section-padding intro-section" id="about">
         <div class="container reveal">
             <div class="intro-layout">
@@ -694,7 +678,7 @@
         </div>
     </section>
 
-    <!-- SECTION 02: ARSENAL & DISCIPLINES -->
+
     <section class="section-padding" id="services">
         <div class="container">
             <div class="tag reveal">[ 02 ] ARSENAL & SERVICES</div>
