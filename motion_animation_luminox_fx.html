@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motion &amp; Animation | Luminox.fx</title>
+    <meta name="description" content="Motion & Animation pricing, tiers, inclusions, and project brief template by Debasis (Luminox.fx).">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           LUMINOX.FX — MOTION DIVISION (Luxury Multi-Color System)
+           Matches main portfolio palette + 10 High-Craft Transitions
+           ========================================================= */
+        :root {
+            /* Default: Sculptural Roof Cloud Theme (Pearl + Honey Apricot + Ice Periwinkle + Slate) */
+            --bg: #f6f4f0;
+            --bg-elevated: rgba(255, 254, 252, 0.86);
+            --bg-card: rgba(255, 253, 250, 0.74);
+            --bg-card-hover: rgba(255, 255, 255, 0.96);
+            --text-main: #222736;
+            --text-muted: #525b70;
+            --text-dim: #7b8499;
+            --border: rgba(43, 49, 64, 0.09);
+            --border-strong: rgba(224, 155, 84, 0.38);
+            --nav-bg: rgba(250, 248, 244, 0.78);
+            --skeleton-base: rgba(43, 49, 64, 0.055);
+            --skeleton-shine: rgba(244, 189, 122, 0.24);
+            --shadow-card: 0 22px 54px rgba(43, 49, 64, 0.08);
+
+            --grad-primary: linear-gradient(125deg, #e09650 0%, #f2bc79 34%, #8ea6d1 70%, #2d364a 100%);
+            --grad-cool: linear-gradient(135deg, #c7d5f0 0%, #8ea6d1 52%, #4a5a7d 100%);
+            --grad-warm: linear-gradient(135deg, #f6cfa0 0%, #e6a25e 52%, #b58c78 100%);
+
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Space Grotesk', 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+            --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --container-max: 1220px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #171b26;
+            --bg-elevated: rgba(30, 35, 49, 0.86);
+            --bg-card: rgba(34, 40, 56, 0.72);
+            --bg-card-hover: rgba(42, 49, 68, 0.9);
+            --text-main: #f6f4f0;
+            --text-muted: #b6bfd1;
+            --text-dim: #818ba1;
+            --border: rgba(255, 255, 255, 0.095);
+            --border-strong: rgba(242, 188, 121, 0.36);
+            --nav-bg: rgba(23, 27, 38, 0.8);
+            --skeleton-base: rgba(255, 255, 255, 0.05);
+            --skeleton-shine: rgba(242, 188, 121, 0.16);
+            --shadow-card: 0 24px 60px rgba(6, 8, 14, 0.55);
+            --grad-primary: linear-gradient(125deg, #f8d7ab 0%, #ebb06d 36%, #b9c9ea 74%, #f4f1ec 100%);
+            --grad-cool: linear-gradient(135deg, #d7e2f8 0%, #8ea6d1 52%, #4a5a7d 100%);
+            --grad-warm: linear-gradient(135deg, #f9dcb6 0%, #e8a45c 52%, #b58c78 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.55;
+            overflow-x: hidden;
+            transition: background 0.65s var(--spring-smooth), color 0.55s var(--spring-smooth);
+        }
+
+        /* Ambient Aurora Orbs */
+        .aurora-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .aurora-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(105px);
+            opacity: 0.42;
+            will-change: transform;
+            animation: drift 24s ease-in-out infinite alternate;
+        }
+
+        [data-theme="dark"] .aurora-orb { opacity: 0.24; filter: blur(120px); }
+        [data-party="true"] .aurora-orb { opacity: 0.56; animation-duration: 8s; }
+
+        .orb-1 {
+            width: 50vw; height: 46vw; max-width: 680px; max-height: 600px;
+            top: -14%; left: -8%;
+            background: radial-gradient(circle, rgba(244,189,122,0.85) 0%, rgba(246,220,185,0.4) 55%, transparent 78%);
+        }
+        .orb-2 {
+            width: 50vw; height: 46vw; max-width: 660px; max-height: 600px;
+            top: 22%; right: -10%;
+            background: radial-gradient(circle, rgba(168,191,232,0.8) 0%, rgba(215,226,248,0.45) 55%, transparent 78%);
+            animation-delay: -8s; animation-duration: 28s;
+        }
+        .orb-3 {
+            width: 46vw; height: 44vw; max-width: 580px; max-height: 560px;
+            bottom: -14%; left: 26%;
+            background: radial-gradient(circle, rgba(235,176,109,0.6) 0%, rgba(240,236,230,0.4) 58%, transparent 80%);
+            animation-delay: -14s; animation-duration: 30s;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(4%, 6%) scale(1.08); }
+            100% { transform: translate(-3%, -4%) scale(0.95); }
+        }
+
+        /* Subtle Grain */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.032;
+            background-image: radial-gradient(rgba(255,255,255,0.6) 0.7px, transparent 0.7px);
+            background-size: 4px 4px;
+        }
+
+        /* Custom Cursor (Desktop) */
+        @media (hover: hover) and (pointer: fine) {
+            body.custom-cursor-on, body.custom-cursor-on a, body.custom-cursor-on button { cursor: none; }
+        }
+
+        .cursor-dot {
+            position: fixed; top: 0; left: 0; width: 8px; height: 8px;
+            border-radius: 50%; background: var(--grad-primary);
+            pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+            transition: width 0.25s var(--spring-smooth), height 0.25s var(--spring-smooth), opacity 0.25s;
+            opacity: 0;
+        }
+        .cursor-ring {
+            position: fixed; top: 0; left: 0; width: 38px; height: 38px;
+            border-radius: 50%; border: 1.25px solid rgba(226, 199, 146, 0.5);
+            pointer-events: none; z-index: 9998; transform: translate(-50%, -50%);
+            transition: width 0.3s var(--spring-bounce), height 0.3s var(--spring-bounce), border-color 0.3s, background 0.3s, opacity 0.25s;
+            opacity: 0;
+        }
+        body.custom-cursor-on .cursor-dot, body.custom-cursor-on .cursor-ring { opacity: 1; }
+        .cursor-dot.active { width: 0; height: 0; }
+        .cursor-ring.active {
+            width: 56px; height: 56px;
+            border-color: rgba(226, 199, 146, 0.85);
+            background: rgba(226, 199, 146, 0.06);
+        }
+
+        header, main, footer, section { position: relative; z-index: 2; }
+        .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+        a, button { color: inherit; text-decoration: none; font-family: inherit; }
+        button { background: none; border: none; cursor: pointer; }
+
+        .grad-text {
+            background: var(--grad-primary);
+            background-size: 220% 220%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradShift 9s ease-in-out infinite;
+        }
+
+        @keyframes gradShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            margin-bottom: 1.4rem;
+        }
+
+        .tag-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--grad-primary);
+            box-shadow: 0 0 10px rgba(226, 199, 146, 0.65);
+        }
+
+        /* Floating Navigation */
+        .site-nav {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 1200px;
+            min-height: 60px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--nav-bg);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            z-index: 200;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.96rem;
+            padding: 4px 8px;
+            white-space: nowrap;
+        }
+
+        .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+        /* 3) Magnetic Buttons */
+        .magnetic-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            will-change: transform;
+            transition: transform 0.28s var(--spring-bounce), box-shadow 0.3s, background 0.3s;
+        }
+
+        .btn-glass {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 0.76rem;
+            font-weight: 500;
+            backdrop-filter: blur(12px);
+            white-space: nowrap;
+        }
+        .btn-glass:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+
+        .btn-cta-grad {
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: var(--grad-primary);
+            background-size: 200% 200%;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(157, 132, 183, 0.22);
+            animation: gradShift 9s ease-in-out infinite;
+            white-space: nowrap;
+        }
+        [data-theme="dark"] .btn-cta-grad { color: #171b26; }
+        .btn-cta-grad:hover { box-shadow: 0 10px 32px rgba(226, 199, 146, 0.3); }
+
+        /* 8) Search Expand */
+        .search-expand-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 36px;
+            width: 36px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            overflow: hidden;
+            transition: width 0.42s var(--spring-bounce), border-color 0.3s, box-shadow 0.3s;
+        }
+        .search-expand-wrap.open {
+            width: 200px;
+            border-color: rgba(226, 199, 146, 0.55);
+            box-shadow: 0 0 20px rgba(226, 199, 146, 0.14);
+        }
+        .search-trigger {
+            width: 34px; height: 34px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-main); flex-shrink: 0;
+        }
+        .search-input {
+            width: 100%; height: 100%; border: none; outline: none;
+            background: transparent; color: var(--text-main); font-size: 0.78rem;
+            padding-right: 12px; opacity: 0; pointer-events: none; transition: opacity 0.2s 0.1s;
+        }
+        .search-expand-wrap.open .search-input { opacity: 1; pointer-events: auto; }
+        .search-input::placeholder { color: var(--text-dim); }
+
+        /* 1) Toggle Squash */
+        .squash-toggle {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 54px;
+            height: 30px;
+            padding: 3px;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+            transition: border-color 0.3s, background 0.35s;
+        }
+        .squash-thumb {
+            width: 22px; height: 22px; border-radius: 999px;
+            background: var(--grad-primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.68rem; color: #ffffff;
+            transform: translateX(0);
+            transition: transform 0.38s var(--spring-bounce), width 0.18s ease;
+        }
+        [data-theme="dark"] .squash-thumb { color: #171b26; }
+        .squash-toggle.on .squash-thumb { transform: translateX(24px); }
+        .squash-toggle.squashing .squash-thumb { width: 32px; height: 18px; }
+        .squash-toggle.on.squashing .squash-thumb { transform: translateX(14px); }
+        .squash-toggle.party-toggle.on {
+            background: linear-gradient(90deg, rgba(157,132,183,0.28), rgba(226,199,146,0.28));
+            border-color: rgba(226, 199, 146, 0.55);
+        }
+        .squash-toggle.party-toggle.on .squash-thumb {
+            background: var(--grad-warm);
+            animation: hueDrift 8s linear infinite;
+        }
+        @keyframes hueDrift { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+
+        /* 7) Origin Aware Menu */
+        .origin-backdrop {
+            position: fixed; inset: 0; z-index: 240;
+            background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(4px);
+            opacity: 0; pointer-events: none; transition: opacity 0.28s;
+        }
+        .origin-backdrop.open { opacity: 1; pointer-events: auto; }
+        .origin-menu {
+            position: fixed;
+            width: min(290px, calc(100vw - 28px));
+            padding: 16px;
+            border-radius: 22px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            backdrop-filter: blur(26px);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+            z-index: 250;
+            transform: scale(0.16); opacity: 0; pointer-events: none;
+            transition: transform 0.38s var(--spring-bounce), opacity 0.24s;
+        }
+        .origin-menu.open { transform: scale(1); opacity: 1; pointer-events: auto; }
+        .origin-menu-title {
+            font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em;
+            text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; padding: 0 8px;
+        }
+        .origin-item {
+            display: flex; align-items: center; justify-content: space-between;
+            width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px;
+            font-size: 0.85rem; color: var(--text-main); transition: background 0.2s, transform 0.2s;
+        }
+        .origin-item:hover { background: rgba(226, 199, 146, 0.12); transform: translateX(3px); }
+
+        /* Page Header */
+        .page-hero {
+            padding: 148px 0 64px;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .page-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 5.8vw, 4.6rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.02;
+            margin-bottom: 1rem;
+        }
+        .page-lead {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            line-height: 1.65;
+        }
+
+        /* 10) Liquid Heart */
+        .liquid-heart-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 600;
+            backdrop-filter: blur(12px);
+            transition: border-color 0.3s, transform 0.25s var(--spring-bounce);
+        }
+        .liquid-heart-btn:hover { border-color: rgba(216, 163, 157, 0.65); }
+        .liquid-heart-btn.pop { transform: scale(1.12); }
+        .heart-svg { width: 20px; height: 20px; overflow: visible; }
+        .heart-wave-group { transition: transform 0.75s var(--spring-bounce); }
+        .heart-wave-path { animation: waveSlosh 2.6s linear infinite; }
+        @keyframes waveSlosh { 0% { transform: translateX(0); } 100% { transform: translateX(-24px); } }
+        .heart-particle {
+            position: absolute; width: 6px; height: 6px; border-radius: 50%;
+            pointer-events: none; animation: burstOut 0.65s ease-out forwards;
+        }
+        @keyframes burstOut {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        /* 4) Tap Pill Glide Filter */
+        .toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 48px 0 28px;
+        }
+        .filter-pill-bar {
+            position: relative;
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            padding: 4px;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+        }
+        .filter-glider {
+            position: absolute;
+            top: 4px; left: 4px;
+            height: calc(100% - 8px);
+            border-radius: 999px;
+            background: var(--grad-primary);
+            transition: transform 0.4s var(--spring-bounce), width 0.34s var(--spring-smooth);
+            z-index: 0;
+        }
+        .filter-tab {
+            position: relative;
+            z-index: 1;
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.25s;
+        }
+        .filter-tab.active { color: #ffffff; font-weight: 600; }
+        [data-theme="dark"] .filter-tab.active { color: #171b26; }
+
+        /* 9) Velocity Tilt Pricing Grid */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .price-card {
+            position: relative;
+            text-align: left;
+            border-radius: 26px;
+            padding: 1.5px;
+            background: var(--border);
+            transition: background 0.35s, box-shadow 0.35s;
+            overflow: hidden;
+            will-change: transform;
+            display: flex;
+        }
+        .price-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--tier-grad, var(--grad-primary));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .price-card:hover::before,
+                .price-card.is-popular::before {
+            opacity: 0.72;
+        }
+        .price-card.is-popular {
+            box-shadow: 0 22px 54px rgba(224, 150, 80, 0.18);
+        }
+        .tier-badge.popular {
+            background: var(--grad-warm);
+            color: #1f1712;
+            border: none;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(224, 150, 80, 0.28);
+        }
+        .price-card.selected::before { opacity: 1; }
+        .price-card.selected { box-shadow: 0 22px 54px rgba(157, 132, 183, 0.22); }
+
+        .price-card-inner {
+            position: relative;
+            width: 100%;
+            border-radius: 24.5px;
+            padding: 32px;
+            background: var(--bg-elevated);
+            backdrop-filter: blur(18px);
+            display: flex;
+            flex-direction: column;
+            transition: background 0.35s;
+        }
+        .price-card:hover .price-card-inner { background: var(--bg-card-hover); }
+
+        .tier-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .tier-name {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-dim);
+        }
+        .tier-badge {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            background: rgba(226, 199, 146, 0.1);
+        }
+        .tier-price {
+            font-family: var(--font-display);
+            font-size: 2.35rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
+        .tier-best {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .tier-features {
+            list-style: none;
+            display: grid;
+            gap: 11px;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+        .tier-features li {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .feat-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--tier-grad, var(--grad-primary));
+            margin-top: 7px; flex-shrink: 0;
+        }
+        .tier-select-cta {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            transition: border-color 0.25s, background 0.25s;
+        }
+        .price-card.selected .tier-select-cta,
+        .price-card:hover .tier-select-cta {
+            border-color: var(--border-strong);
+            background: rgba(226, 199, 146, 0.1);
+        }
+
+        /* 5) Skeleton Handoff Brief Preview */
+        .spotlight-panel {
+            margin: 28px 0 60px;
+            border-radius: 28px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-elevated);
+            backdrop-filter: blur(22px);
+            padding: 36px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+        .spotlight-panel::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+            background: var(--grad-primary);
+        }
+        .skeleton-view { display: none; gap: 14px; }
+        .skeleton-view.active { display: grid; }
+        .skel-bar {
+            height: 16px; border-radius: 10px;
+            background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.1s linear infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        .brief-content { animation: fadeLift 0.42s var(--spring-smooth); }
+        .brief-content.hidden { display: none; }
+        @keyframes fadeLift { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Inclusions Bento */
+        .inclusions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 18px 0 56px;
+        }
+        .inclusion-card {
+            padding: 24px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+        }
+        .inclusion-card strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+        .inclusion-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
+
+        /* Terminal Brief Box */
+        .terminal-box {
+            border-radius: 20px;
+            padding: 26px;
+            background: rgba(242, 239, 234, 0.82);
+            border: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            line-height: 1.8;
+            color: #32394a;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        [data-theme="dark"] .terminal-box {
+            background: rgba(16, 19, 28, 0.84);
+            color: #cbd2e0;
+        }
+        .terminal-accent { color: #b86f2c; }
+        [data-theme="dark"] .terminal-accent { color: #f2bc79; }
+
+        /* Actions Row: 2) Hold to Confirm + 6) Button to Progress */
+        .brief-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .hold-confirm-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            height: 50px;
+            padding: 0 24px;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-strong);
+            color: var(--text-main);
+            font-size: 0.86rem;
+            font-weight: 600;
+            overflow: hidden;
+            user-select: none;
+            touch-action: none;
+            transition: transform 0.2s var(--spring-bounce), border-color 0.3s, box-shadow 0.3s;
+        }
+        .hold-confirm-fill {
+            position: absolute; inset: 0; width: 0%;
+            background: var(--grad-primary); pointer-events: none; z-index: 0;
+        }
+        .hold-confirm-btn.confirmed {
+            border-color: #7da69e;
+            box-shadow: 0 0 28px rgba(125, 166, 158, 0.35);
+        }
+        .hold-confirm-btn > span, .hold-confirm-btn > svg { position: relative; z-index: 1; }
+
+        .progress-morph-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 50px;
+            min-width: 210px;
+            padding: 0 24px;
+            border-radius: 999px;
+            background: var(--grad-cool);
+            color: #0e1018;
+            font-size: 0.86rem;
+            font-weight: 600;
+            overflow: hidden;
+            box-shadow: 0 10px 26px rgba(106, 138, 181, 0.22);
+        }
+        [data-theme="light"] .progress-morph-btn { color: #f8f7f5; }
+        .progress-morph-btn.loading {
+            background: var(--bg-card);
+            border: 1px solid rgba(226, 199, 146, 0.45);
+            color: var(--text-main);
+        }
+        .progress-track-fill {
+            position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+            background: var(--grad-primary); transition: width 0.06s linear; z-index: 0;
+        }
+        .progress-morph-btn.done {
+            background: linear-gradient(135deg, #7da69e, #a6c4bf);
+            color: #0b1412;
+        }
+        .progress-morph-btn .btn-label {
+            position: relative; z-index: 1;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+
+        /* Full Luxury Footer */
+        .logo-diamond {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            background: var(--grad-primary);
+            transform: rotate(45deg);
+            box-shadow: 0 0 14px rgba(200, 169, 130, 0.35);
+            position: relative;
+            flex-shrink: 0;
+            display: inline-block;
+            transition: transform 0.5s var(--spring-bounce);
+        }
+        .logo-diamond::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 2px;
+            background: var(--bg);
+        }
+        .nav-brand:hover .logo-diamond { transform: rotate(135deg) scale(1.08); }
+
+        footer {
+            padding: 72px 0 0;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 56px;
+            padding-bottom: 52px;
+            border-bottom: 1px solid var(--border);
+        }
+        .footer-desc {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: var(--text-muted);
+            max-width: 300px;
+            margin: 16px 0 22px;
+        }
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .footer-col h4 {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 16px;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 11px; }
+        .footer-col a {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s, transform 0.2s;
+        }
+        .footer-col a:hover {
+            color: var(--text-main);
+            transform: translateX(3px);
+        }
+        .footer-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 24px 0;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+        .footer-massive {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 18vw, 14.5rem);
+            font-weight: 700;
+            line-height: 0.82;
+            letter-spacing: -0.04em;
+            text-align: center;
+            background: var(--grad-primary);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0.16;
+            user-select: none;
+            pointer-events: none;
+            animation: gradShift 10s ease-in-out infinite;
+            padding-top: 8px;
+        }
+        [data-theme="light"] .footer-massive { opacity: 0.22; }
+        @media (max-width: 860px) {
+            .footer-top { grid-template-columns: 1fr; gap: 40px; }
+        }
+        @media (max-width: 600px) {
+            .footer-links-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px; left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            padding: 12px 22px; border-radius: 999px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            backdrop-filter: blur(20px);
+            color: var(--text-main);
+            font-size: 0.82rem; font-weight: 500;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+            z-index: 400; opacity: 0; pointer-events: none;
+            transition: transform 0.4s var(--spring-bounce), opacity 0.25s;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s var(--spring-smooth), transform 0.7s var(--spring-smooth);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 860px) {
+            .inclusions-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .site-nav { padding: 6px 10px; gap: 6px; }
+            .hide-mobile { display: none; }
+            .search-expand-wrap.open { width: 145px; }
+            .spotlight-panel { padding: 24px; }
+            .price-card-inner { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sculptural Architectural Canopy Header Wave (Scrolls & Fades Cleanly) -->
+    <div id="roofCanopy" style="position:fixed;top:0;left:0;right:0;height:250px;z-index:1;pointer-events:none;overflow:hidden;opacity:1;will-change:opacity,transform;transition:opacity 0.08s linear,transform 0.08s linear;" aria-hidden="true">
+        <svg viewBox="0 0 1440 250" preserveAspectRatio="none" style="width:100%;height:100%;">
+            <defs>
+                <linearGradient id="drapeWarmL" x1="0%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#e8a45c" stop-opacity="0.72"/>
+                    <stop offset="52%" stop-color="#f5c689" stop-opacity="0.38"/>
+                    <stop offset="100%" stop-color="#f6f4f0" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="drapeCoolR" x1="100%" y1="0%" x2="15%" y2="100%">
+                    <stop offset="0%" stop-color="#7c9bd1" stop-opacity="0.68"/>
+                    <stop offset="55%" stop-color="#aec3e8" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#f6f4f0" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="drapeMid" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#c9beb0" stop-opacity="0.46"/>
+                    <stop offset="58%" stop-color="#dfd7cc" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#f6f4f0" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="drapeCrest" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#e09650" stop-opacity="0.45"/>
+                    <stop offset="50%" stop-color="#8b96ad" stop-opacity="0.38"/>
+                    <stop offset="100%" stop-color="#6c8cc4" stop-opacity="0.45"/>
+                </linearGradient>
+            </defs>
+            <!-- Layered translucent sculptural ceiling folds -->
+            <path d="M0,0 L1440,0 L1440,148 C1260,235 1100,92 890,164 C690,232 490,82 280,172 C140,228 60,152 0,180 Z" fill="url(#drapeMid)"/>
+            <path d="M0,0 L780,0 C640,136 470,58 310,154 C170,236 65,128 0,158 Z" fill="url(#drapeWarmL)"/>
+            <path d="M680,0 L1440,0 L1440,144 C1290,224 1140,86 960,158 C840,204 750,118 680,0 Z" fill="url(#drapeCoolR)"/>
+            <!-- Crisp architectural fold edge highlight -->
+            <path d="M0,180 C60,152 140,228 280,172 C490,82 690,232 890,164 C1100,92 1260,235 1440,148" fill="none" stroke="url(#drapeCrest)" stroke-width="1.6"/>
+        </svg>
+    </div>
+
+    <div class="aurora-bg" aria-hidden="true">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+    </div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Floating Navigation Bar -->
+    <header class="site-nav">
+        <a href="#top" class="nav-brand magnetic-btn" id="backToHubLink" data-hub="index.html">
+            <span>←</span>
+            <span>Luminox<span class="grad-text">.fx</span></span>
+        </a>
+
+        <div class="nav-actions">
+            <!-- 8) Search Expand -->
+            <div class="search-expand-wrap" id="searchWrap">
+                <button class="search-trigger" id="searchTrigger" type="button" aria-label="Filter pricing tiers">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <input type="text" class="search-input" id="searchInput" placeholder="Filter tiers..." autocomplete="off">
+            </div>
+
+            <!-- 1) Toggle Squash — Party/Drift -->
+            <button type="button" class="squash-toggle party-toggle" id="partyToggle" aria-label="Toggle Aurora Drift mode" title="Aurora Drift Mode">
+                <span class="squash-thumb" aria-hidden="true">✦</span>
+            </button>
+
+            <!-- 1) Toggle Squash — Theme -->
+            <button type="button" class="squash-toggle" id="themeToggle" aria-label="Toggle Light or Dark theme" title="Toggle Theme">
+                <span class="squash-thumb" id="themeThumb" aria-hidden="true">☾</span>
+            </button>
+
+            <!-- 7) Origin Aware Menu -->
+            <button type="button" class="btn-glass magnetic-btn" id="originMenuBtn" aria-expanded="false" aria-controls="originMenu">
+                Menu
+            </button>
+
+            <a href="#brief" class="btn-cta-grad magnetic-btn hide-mobile">
+                Book Tier
+            </a>
+        </div>
+    </header>
+
+    <!-- 7) Origin Aware Menu Drawer -->
+    <div class="origin-backdrop" id="originBackdrop"></div>
+    <aside class="origin-menu" id="originMenu" aria-label="Page navigation menu">
+        <div class="origin-menu-title">Motion Division</div>
+        <button type="button" class="origin-item" data-scroll="#top"><span>Overview</span><span>↗</span></button>
+        <button type="button" class="origin-item" data-scroll="#pricing"><span>Pricing Tiers (6)</span><span>↗</span></button>
+        <button type="button" class="origin-item" data-scroll="#inclusions"><span>General Inclusions</span><span>↗</span></button>
+        <button type="button" class="origin-item" data-scroll="#brief"><span>Workflow &amp; Brief</span><span>↗</span></button>
+    </aside>
+
+    <main id="top">
+        <!-- Hero Header -->
+        <section class="page-hero">
+            <div class="container hero-row reveal">
+                <div>
+                    <div class="section-tag">
+                        <span class="tag-dot"></span>
+                        <span>[ 01 ] Motion &amp; Animation</span>
+                    </div>
+                    <h1 class="page-title">Dynamic visual <span class="grad-text">storytelling.</span></h1>
+                    <p class="page-lead">
+                        Cinematic motion graphics, custom timeline keyframing, and highly detailed visual narratives crafted for multi-platform delivery.
+                    </p>
+                </div>
+
+                <!-- 10) Liquid Heart -->
+                <button type="button" class="liquid-heart-btn magnetic-btn" id="liquidHeartBtn" aria-label="Appreciate motion showcase">
+                    <svg class="heart-svg" viewBox="0 0 24 24">
+                        <defs>
+                            <clipPath id="heartClipM">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </clipPath>
+                            <linearGradient id="liquidGradM" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f2bc79"/>
+                                <stop offset="52%" stop-color="#e09650"/>
+                                <stop offset="100%" stop-color="#8ea6d1"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="rgba(255,255,255,0.05)" stroke="rgba(216,163,157,0.75)" stroke-width="1.4"/>
+                        <g clip-path="url(#heartClipM)">
+                            <g class="heart-wave-group" id="heartWaveGroup" style="transform: translateY(12px);">
+                                <path class="heart-wave-path" d="M0 4 Q6 0 12 4 T24 4 T36 4 T48 4 V28 H0 Z" fill="url(#liquidGradM)"/>
+                            </g>
+                        </g>
+                    </svg>
+                    <span id="heartCount">94</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Pricing Tiers -->
+        <section class="container" id="pricing">
+            <div class="toolbar-row reveal">
+                <!-- 4) Tap Pill Glide Filter -->
+                <div class="filter-pill-bar" id="filterPillBar" role="tablist" aria-label="Filter pricing tiers">
+                    <div class="filter-glider" id="filterGlider"></div>
+                    <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Tiers</button>
+                    <button type="button" class="filter-tab" data-filter="starter" role="tab" aria-selected="false">Starter</button>
+                    <button type="button" class="filter-tab" data-filter="custom" role="tab" aria-selected="false">Custom</button>
+                    <button type="button" class="filter-tab" data-filter="flagship" role="tab" aria-selected="false">Flagship</button>
+                </div>
+
+                <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-dim);">
+                    Click any tier to load its project brief ↓
+                </span>
+            </div>
+
+            <div class="pricing-grid reveal" id="pricingGrid"></div>
+        </section>
+
+        <!-- General Inclusions -->
+        <section class="container reveal" id="inclusions">
+            <div class="section-tag">
+                <span class="tag-dot"></span>
+                <span>[ General Inclusions Across All Custom Tiers ($35 – $99) ]</span>
+            </div>
+            <div class="inclusions-grid">
+                <div class="inclusion-card velocity-tilt">
+                    <strong>File Formats</strong>
+                    <p>Default delivery in .mp4, with options to request specific alternative file types.</p>
+                </div>
+                <div class="inclusion-card velocity-tilt">
+                    <strong>Aspect Ratios</strong>
+                    <p>Flexibility to adapt the video to any required social media or business dimension.</p>
+                </div>
+                <div class="inclusion-card velocity-tilt">
+                    <strong>Collaboration</strong>
+                    <p>Willingness to try and add requested changes or elements during the process.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5) Skeleton Handoff Workflow & Brief Template -->
+        <section class="container reveal" id="brief">
+            <div class="section-tag">
+                <span class="tag-dot"></span>
+                <span>[ Workflow &amp; Brief Template ]</span>
+            </div>
+
+            <div class="spotlight-panel" aria-live="polite">
+                <div class="skeleton-view" id="skeletonView" aria-hidden="true">
+                    <div class="skel-bar" style="width: 34%; height: 14px;"></div>
+                    <div class="skel-bar" style="width: 66%; height: 28px;"></div>
+                    <div class="skel-bar" style="height: 150px; border-radius: 18px;"></div>
+                </div>
+
+                <div class="brief-content" id="briefContent">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+                        <div>
+                            <div class="tier-name" id="selectedTierEyebrow">Selected Tier · Custom Design Entry</div>
+                            <h2 style="font-family:var(--font-display);font-size:1.7rem;font-weight:700;margin-top:4px;">
+                                <span class="grad-text" id="selectedTierHeading">$35.00 — Custom Brief</span>
+                            </h2>
+                        </div>
+                        <span class="tier-badge" id="selectedTierBadge">Milestone: 50% / 50%</span>
+                    </div>
+
+                    <div class="terminal-box" id="terminalBrief"></div>
+
+                    <div class="brief-actions">
+                        <!-- 6) Button to Progress -->
+                        <button type="button" class="progress-morph-btn magnetic-btn" id="copyBriefBtn">
+                            <span class="progress-track-fill" id="progressTrackFill"></span>
+                            <span class="btn-label" id="progressBtnLabel">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                Copy Brief Template
+                            </span>
+                        </button>
+
+                        <!-- 2) Hold to Confirm -->
+                        <button type="button" class="hold-confirm-btn magnetic-btn" id="holdConfirmBtn">
+                            <span class="hold-confirm-fill" id="holdConfirmFill"></span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span id="holdConfirmLabel">Hold to Send Inquiry</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <a href="#top" class="nav-brand" style="padding:0;font-size:1.18rem;">
+                        <span class="logo-diamond" aria-hidden="true"></span>
+                        <span>Luminox<span class="grad-text">.fx</span></span>
+                    </a>
+                    <p class="footer-desc">
+                        A premium digital studio built for creators, founders, and businesses that value quality, reliability, and visual results.
+                    </p>
+                    <a href="mailto:luminoxdesignstudio@gmail.com" class="btn-cta-grad magnetic-btn" style="padding:10px 20px;">
+                        luminoxdesignstudio@gmail.com ↗
+                    </a>
+                </div>
+
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Explore</h4>
+                        <ul>
+                            <li><a href="#top">Motion Overview</a></li>
+                            <li><a href="#pricing">Pricing Tiers</a></li>
+                            <li><a href="#inclusions">General Inclusions</a></li>
+                            <li><a href="#brief">Workflow &amp; Brief</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Divisions</h4>
+                        <ul>
+                            <li><a href="#pricing">Motion &amp; Animation</a></li>
+                            <li><a href="mailto:luminoxdesignstudio@gmail.com?subject=Web%20Architecture%20Inquiry">Web Architecture</a></li>
+                            <li><a href="https://sadaejin.github.io/Tradelog/" target="_blank" rel="noopener noreferrer">Market &amp; Financial Tech ↗</a></li>
+                            <li><a href="mailto:luminoxdesignstudio@gmail.com?subject=Audio%20%26%20AI%20Synthesis%20Inquiry">Audio &amp; AI Synthesis</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Elsewhere</h4>
+                        <ul>
+                            <li><a href="https://discord.com/users/1368846780594126849" target="_blank" rel="noopener noreferrer">Discord Zaliff ↗</a></li>
+                            <li><a href="https://discord.com/users/1565256451939635241" target="_blank" rel="noopener noreferrer">Discord Sadai_in ↗</a></li>
+                            <li><a href="https://www.instagram.com/luminox.fx?lqvp=YW4zeG56eG93YWg2" target="_blank" rel="noopener noreferrer">Instagram (@luminox.fx) ↗</a></li>
+                            <li><a href="https://www.instagram.com/sadaij_in?avpt=cXlpMGY4azdmcjAw" target="_blank" rel="noopener noreferrer">Instagram (@sadaij_in) ↗</a></li>
+                            <li><a href="https://youtube.com/@luminoxfx" target="_blank" rel="noopener noreferrer">YouTube (@luminoxfx) ↗</a></li>
+                            <li><a href="https://github.com/Sadaejin" target="_blank" rel="noopener noreferrer">GitHub (@Sadaejin) ↗</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 Luminox.fx. Motion Division. All rights reserved.</div>
+                <div>Built with intent · Debasis</div>
+            </div>
+        </div>
+        <div class="footer-massive" aria-hidden="true">LUMINOX</div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const STUDIO_EMAIL = 'luminoxdesignstudio@gmail.com';
+            const root = document.documentElement;
+
+            const storage = {
+                get(k, f) { try { const v = localStorage.getItem(k); return v !== null ? v : f; } catch (_) { return f; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+            };
+
+            const toastEl = document.getElementById('toast');
+            let toastTimer = null;
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+            }
+
+            // Back link works smoothly even in isolated preview
+            document.getElementById('backToHubLink').addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast('Hub shortcut — links to index.html on your live site');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // All 6 pricing tiers verbatim from motion.html
+            const TIERS = [
+                {
+                    id: 'micro',
+                    group: 'starter',
+                    name: 'Micro-Edits & Add-ons',
+                    price: '$1.99 – $4.99',
+                    badge: 'Quick Fix',
+                    best: 'Best for: Quick fixes, format changes, or minor adjustments to a pre-existing asset.',
+                    features: [
+                        'Basic file type conversions',
+                        'Minor text or color tweaks to an existing template',
+                        'Simple overlay or watermark addition'
+                    ],
+                    grad: 'linear-gradient(135deg, #dce5f7 0%, #9ab0d9 60%, #6b7fa8 100%)'
+                },
+                {
+                    id: 'light',
+                    group: 'starter',
+                    name: 'Light Customization',
+                    price: '$14.99 – $25.00',
+                    badge: 'Social Ready',
+                    best: 'Best for: Simple social media posts, quick announcements, or basic logo reveals.',
+                    features: [
+                        'Basic motion text animations',
+                        'Single aspect ratio (e.g., 16:9 or 9:16)',
+                        'Standard template-based ad customization with your logo and branding'
+                    ],
+                    grad: 'linear-gradient(135deg, #f5dec0 0%, #ebb475 58%, #9ab0d9 100%)'
+                },
+                {
+                    id: 'entry',
+                    group: 'custom',
+                    name: 'Custom Design Entry',
+                    price: '$35.00',
+                    badge: '★ Most Popular',
+                    popular: true,
+                    best: 'Best for: Standard custom business advertisements, product showcases, or promotional clips.',
+                    features: [
+                        'Fully custom motion design tailored to your brand',
+                        'Standard timeline keyframing and dynamic transitions',
+                        'Choice of standard aspect ratios (9:16, 1:1, or 16:9)',
+                        'Standard .mp4 delivery'
+                    ],
+                    grad: 'linear-gradient(135deg, #f4c890 0%, #e09650 55%, #7c93bf 100%)'
+                },
+                {
+                    id: 'intermediate',
+                    group: 'custom',
+                    name: 'Intermediate Customization',
+                    price: '$50.00',
+                    badge: 'Multi-Platform',
+                    best: 'Best for: Multi-platform business ads requiring a more polished, engaging visual flow.',
+                    features: [
+                        'More intricate motion graphics and custom pacing',
+                        'Multiple aspect ratios included for multi-platform campaigns',
+                        'Moderate revision flexibility for added elements'
+                    ],
+                    grad: 'linear-gradient(135deg, #c8d6ef 0%, #8ea6d1 55%, #3d4861 100%)'
+                },
+                {
+                    id: 'advanced',
+                    group: 'flagship',
+                    name: 'Advanced Customization',
+                    price: '$75.00',
+                    badge: 'High-Conversion',
+                    best: 'Best for: High-conversion promotional ads, detailed product demonstrations, or brand stories.',
+                    features: [
+                        'High-end timeline complexity and advanced visual effects',
+                        'Specialized formatting or unique file type requests',
+                        'Deep integration of custom elements, brand assets, and sound synchronization'
+                    ],
+                    grad: 'linear-gradient(135deg, #f7d9b0 0%, #e6a25e 48%, #5b6e94 100%)'
+                },
+                {
+                    id: 'maximum',
+                    group: 'flagship',
+                    name: 'Maximum Customization',
+                    price: '$99.00',
+                    badge: 'Flagship',
+                    best: 'Best for: Flagship business advertisements, complex digital marketing campaigns, or premium brand promos.',
+                    features: [
+                        'Top-tier full-custom production',
+                        'Maximum complexity, heavy keyframing, and advanced motion graphics',
+                        'Full multi-format delivery (.mp4 + specialized formats upon request)',
+                        'Priority iteration and highest level of detail'
+                    ],
+                    grad: 'linear-gradient(125deg, #e09650 0%, #f4c890 34%, #8ea6d1 68%, #2d364a 100%)'
+                }
+            ];
+
+            let selectedTier = TIERS[2]; // Default $35 Custom Design Entry
+            let activeFilter = 'all';
+            let searchQuery = '';
+
+            // --- CUSTOM CURSOR ---
+            const isFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            const cursorDot = document.getElementById('cursorDot');
+            const cursorRing = document.getElementById('cursorRing');
+            let mx = 0, my = 0, rx = 0, ry = 0;
+
+            if (isFine) {
+                document.body.classList.add('custom-cursor-on');
+                document.addEventListener('mousemove', (e) => {
+                    mx = e.clientX; my = e.clientY;
+                    cursorDot.style.left = mx + 'px'; cursorDot.style.top = my + 'px';
+                });
+                function tick() {
+                    rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+                    cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px';
+                    requestAnimationFrame(tick);
+                }
+                tick();
+                document.addEventListener('mouseover', (e) => {
+                    if (e.target.closest('a, button, input, .price-card')) {
+                        cursorDot.classList.add('active'); cursorRing.classList.add('active');
+                    }
+                });
+                document.addEventListener('mouseout', (e) => {
+                    if (e.target.closest('a, button, input, .price-card')) {
+                        cursorDot.classList.remove('active'); cursorRing.classList.remove('active');
+                    }
+                });
+            }
+
+            // --- 1) TOGGLE SQUASH ---
+            function squash(el) {
+                el.classList.add('squashing');
+                setTimeout(() => el.classList.remove('squashing'), 170);
+            }
+            const themeToggle = document.getElementById('themeToggle');
+            const themeThumb = document.getElementById('themeThumb');
+            let currentTheme = storage.get('luminox_motion_theme', 'light');
+            function applyTheme(t) {
+                currentTheme = t;
+                root.setAttribute('data-theme', t);
+                const isDark = t === 'dark';
+                themeToggle.classList.toggle('on', isDark);
+                themeThumb.textContent = isDark ? '☾' : '☀';
+                storage.set('luminox_motion_theme', t);
+            }
+            applyTheme(currentTheme);
+            themeToggle.addEventListener('click', () => {
+                squash(themeToggle);
+                applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+            });
+
+            const partyToggle = document.getElementById('partyToggle');
+            let isParty = false;
+            partyToggle.addEventListener('click', () => {
+                squash(partyToggle);
+                isParty = !isParty;
+                root.setAttribute('data-party', String(isParty));
+                partyToggle.classList.toggle('on', isParty);
+                showToast(isParty ? 'Aurora Drift ON ✦' : 'Aurora Drift off');
+            });
+
+            // --- 3) MAGNETIC BUTTONS ---
+            function bindMagnetic(el) {
+                if (!isFine || el.dataset.mag) return;
+                el.dataset.mag = '1';
+                el.addEventListener('mousemove', (e) => {
+                    const r = el.getBoundingClientRect();
+                    el.style.transform = `translate(${((e.clientX - (r.left + r.width/2))*0.24).toFixed(1)}px, ${((e.clientY - (r.top + r.height/2))*0.28).toFixed(1)}px)`;
+                });
+                el.addEventListener('mouseleave', () => { el.style.transform = 'translate(0, 0)'; });
+            }
+            document.querySelectorAll('.magnetic-btn').forEach(bindMagnetic);
+
+            // --- 9) VELOCITY TILT ---
+            function bindVelocityTilt(el, maxTilt = 7) {
+                if (!isFine || el.dataset.tilt) return;
+                el.dataset.tilt = '1';
+                let lx = 0, ly = 0;
+                el.addEventListener('mousemove', (e) => {
+                    const r = el.getBoundingClientRect();
+                    const px = (e.clientX - r.left) / r.width;
+                    const py = (e.clientY - r.top) / r.height;
+                    const vx = Math.max(-12, Math.min(12, (e.clientX - lx) * 0.35));
+                    const vy = Math.max(-12, Math.min(12, (e.clientY - ly) * 0.35));
+                    lx = e.clientX; ly = e.clientY;
+                    el.style.transition = 'transform 0.12s ease-out';
+                    el.style.transform = `perspective(950px) rotateX(${(-((py - 0.5)*maxTilt*2) - vy*0.2).toFixed(2)}deg) rotateY(${(((px - 0.5)*maxTilt*2) + vx*0.2).toFixed(2)}deg) scale3d(1.014, 1.014, 1.014)`;
+                });
+                el.addEventListener('mouseleave', () => {
+                    el.style.transition = 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    el.style.transform = 'perspective(950px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            }
+            document.querySelectorAll('.velocity-tilt').forEach(el => bindVelocityTilt(el, 5));
+
+            // --- BRIEF TEXT BUILDER ---
+            function getBriefText(tier) {
+                return `// Copy, fill out, and send this brief to initiate a project.
+
+Project Overview:
+Target Tier: [${tier.price}] ${tier.name}
+Project Type: Business Advertisement / Promotional Video
+
+Project Details & Requirements:
+Objective: Create a clean, engaging custom motion design ad to promote my business/product.
+Aspect Ratio(s): [Specify what you need, e.g., 9:16 for IG Reels AND 1:1 for square posts]
+Deliverable Format: Standard .mp4 [mention specific file types/hi-res if needed].
+Assets Provided: I will provide all necessary brand assets, logos, product images, and text/copy to be included.
+
+Workflow & Terms:
+Revisions/Additions: Open to iterative feedback and incorporating requested elements during the draft stage.
+Payment Terms: To keep things secure, I propose a milestone approach:
+- 50% Deposit: Sent upfront via [GPay / Crypto] to kick off the project and review a watermarked draft.
+- Remaining 50%: Paid immediately upon delivery of the final, unwatermarked files in the requested ratios.`;
+            }
+
+            const terminalBrief = document.getElementById('terminalBrief');
+            const selectedTierEyebrow = document.getElementById('selectedTierEyebrow');
+            const selectedTierHeading = document.getElementById('selectedTierHeading');
+            const skeletonView = document.getElementById('skeletonView');
+            const briefContent = document.getElementById('briefContent');
+            let skelTimer = null;
+
+            function renderBriefImmediate(tier) {
+                selectedTierEyebrow.textContent = `Selected Tier · ${tier.name}`;
+                selectedTierHeading.textContent = `${tier.price} — Project Brief`;
+                const text = getBriefText(tier);
+                terminalBrief.innerHTML = text.replace(
+                    '// Copy, fill out, and send this brief to initiate a project.',
+                    '<span class="terminal-accent">// Copy, fill out, and send this brief to initiate a project.</span>'
+                );
+            }
+
+            function selectTierWithSkeleton(tier, scroll = false) {
+                selectedTier = tier;
+                document.querySelectorAll('.price-card').forEach(c => {
+                    c.classList.toggle('selected', c.dataset.id === tier.id);
+                });
+                clearTimeout(skelTimer);
+                briefContent.classList.add('hidden');
+                skeletonView.classList.add('active');
+                if (scroll) document.getElementById('brief').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                skelTimer = setTimeout(() => {
+                    renderBriefImmediate(tier);
+                    skeletonView.classList.remove('active');
+                    briefContent.classList.remove('hidden');
+                }, 380);
+            }
+
+            // --- RENDER PRICING GRID ---
+            const pricingGrid = document.getElementById('pricingGrid');
+            function renderGrid() {
+                const q = searchQuery.trim().toLowerCase();
+                const filtered = TIERS.filter(t => {
+                    const matchGroup = activeFilter === 'all' || t.group === activeFilter;
+                    const matchQuery = !q || (t.name + ' ' + t.price + ' ' + t.best + ' ' + t.features.join(' ')).toLowerCase().includes(q);
+                    return matchGroup && matchQuery;
+                });
+
+                if (!filtered.length) {
+                    pricingGrid.innerHTML = `<div style="grid-column:1/-1;padding:42px;text-align:center;color:var(--text-dim);border:1px solid var(--border);border-radius:24px;">No tiers match "${searchQuery}".</div>`;
+                    return;
+                }
+
+                pricingGrid.innerHTML = filtered.map(t => `
+                    <button type="button" class="price-card velocity-tilt ${t.popular ? 'is-popular' : ''} ${t.id === selectedTier.id ? 'selected' : ''}" data-id="${t.id}" style="--tier-grad:${t.grad};">
+                        <div class="price-card-inner">
+                            <div class="tier-top">
+                                <span class="tier-name">${t.name}</span>
+                                <span class="tier-badge ${t.popular ? 'popular' : ''}">${t.badge}</span>
+                            </div>
+                            <div class="tier-price">${t.price}</div>
+                            <div class="tier-best">${t.best}</div>
+                            <ul class="tier-features">
+                                ${t.features.map(f => `<li><span class="feat-dot"></span><span>${f}</span></li>`).join('')}
+                            </ul>
+                            <span class="tier-select-cta">
+                                <span>${t.id === selectedTier.id ? 'Selected for brief' : 'Select tier brief'}</span>
+                                <span>→</span>
+                            </span>
+                        </div>
+                    </button>
+                `).join('');
+
+                pricingGrid.querySelectorAll('.price-card').forEach(card => {
+                    bindVelocityTilt(card, 6);
+                    card.addEventListener('click', () => {
+                        const hit = TIERS.find(t => t.id === card.dataset.id);
+                        if (hit) selectTierWithSkeleton(hit, true);
+                    });
+                });
+            }
+
+            renderGrid();
+            renderBriefImmediate(selectedTier);
+
+            // --- 4) TAP PILL GLIDE ---
+            const filterBar = document.getElementById('filterPillBar');
+            const filterGlider = document.getElementById('filterGlider');
+            const filterTabs = Array.from(document.querySelectorAll('.filter-tab'));
+            function moveGlider(target) {
+                if (!target) return;
+                const gr = filterBar.getBoundingClientRect();
+                const tr = target.getBoundingClientRect();
+                if (!tr.width) return;
+                filterGlider.style.width = tr.width + 'px';
+                filterGlider.style.transform = `translateX(${tr.left - gr.left - 4}px)`;
+            }
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    filterTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+                    tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
+                    activeFilter = tab.dataset.filter;
+                    moveGlider(tab);
+                    renderGrid();
+                });
+            });
+            setTimeout(() => moveGlider(document.querySelector('.filter-tab.active')), 120);
+            window.addEventListener('resize', () => moveGlider(document.querySelector('.filter-tab.active')));
+
+            // --- 8) SEARCH EXPAND ---
+            const searchWrap = document.getElementById('searchWrap');
+            const searchTrigger = document.getElementById('searchTrigger');
+            const searchInput = document.getElementById('searchInput');
+            searchTrigger.addEventListener('click', () => {
+                const open = searchWrap.classList.toggle('open');
+                if (open) searchInput.focus();
+            });
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderGrid();
+            });
+
+            // --- 7) ORIGIN AWARE MENU ---
+            const originBtn = document.getElementById('originMenuBtn');
+            const originMenu = document.getElementById('originMenu');
+            const originBackdrop = document.getElementById('originBackdrop');
+            function openMenu() {
+                const r = originBtn.getBoundingClientRect();
+                originMenu.style.top = (r.bottom + 12) + 'px';
+                originMenu.style.right = Math.max(14, window.innerWidth - r.right) + 'px';
+                originMenu.style.transformOrigin = 'top right';
+                originMenu.classList.add('open'); originBackdrop.classList.add('open');
+                originBtn.setAttribute('aria-expanded', 'true');
+            }
+            function closeMenu() {
+                originMenu.classList.remove('open'); originBackdrop.classList.remove('open');
+                originBtn.setAttribute('aria-expanded', 'false');
+            }
+            originBtn.addEventListener('click', () => originMenu.classList.contains('open') ? closeMenu() : openMenu());
+            originBackdrop.addEventListener('click', closeMenu);
+            originMenu.querySelectorAll('[data-scroll]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    closeMenu();
+                    const t = document.querySelector(btn.dataset.scroll);
+                    if (t) t.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // --- 6) BUTTON TO PROGRESS (Copy Brief) ---
+            const copyBtn = document.getElementById('copyBriefBtn');
+            const progFill = document.getElementById('progressTrackFill');
+            const progLabel = document.getElementById('progressBtnLabel');
+            let busy = false;
+            function copySafe(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+                } else { fallbackCopy(text); }
+            }
+            function fallbackCopy(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch (_) {}
+                ta.remove();
+            }
+            copyBtn.addEventListener('click', () => {
+                if (busy) return;
+                busy = true;
+                copySafe(getBriefText(selectedTier));
+                copyBtn.classList.remove('done'); copyBtn.classList.add('loading');
+                let pct = 0;
+                const iv = setInterval(() => {
+                    pct += 9;
+                    progFill.style.width = Math.min(100, pct) + '%';
+                    progLabel.textContent = `Copying Brief... ${Math.min(100, pct)}%`;
+                    if (pct >= 100) {
+                        clearInterval(iv);
+                        copyBtn.classList.remove('loading'); copyBtn.classList.add('done');
+                        progFill.style.width = '0%';
+                        progLabel.textContent = '✓ Brief Copied!';
+                        showToast(`Copied brief for ${selectedTier.name}`);
+                        setTimeout(() => {
+                            copyBtn.classList.remove('done');
+                            progLabel.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy Brief Template';
+                            busy = false;
+                        }, 2000);
+                    }
+                }, 40);
+            });
+
+            // --- 2) HOLD TO CONFIRM ---
+            const holdBtn = document.getElementById('holdConfirmBtn');
+            const holdFill = document.getElementById('holdConfirmFill');
+            const holdLabel = document.getElementById('holdConfirmLabel');
+            let holdRAF = null, holdStart = 0, holdDone = false;
+            const HOLD_MS = 1000;
+
+            function cancelHold() {
+                if (holdDone) return;
+                cancelAnimationFrame(holdRAF);
+                holdFill.style.transition = 'width 0.25s ease';
+                holdFill.style.width = '0%';
+                holdLabel.textContent = 'Hold to Send Inquiry';
+            }
+            function startHold(e) {
+                if (e.type === 'mousedown' && e.button !== 0) return;
+                holdDone = false;
+                holdBtn.classList.remove('confirmed');
+                holdFill.style.transition = 'none';
+                holdStart = performance.now();
+                holdLabel.textContent = 'Keep Holding...';
+                function step(now) {
+                    const pct = Math.min(100, ((now - holdStart) / HOLD_MS) * 100);
+                    holdFill.style.width = pct + '%';
+                    if (pct >= 100) {
+                        holdDone = true;
+                        holdBtn.classList.add('confirmed');
+                        holdLabel.textContent = 'Launching Email ↗';
+                        showToast(`Opening inquiry for ${selectedTier.name}`);
+                        const subj = encodeURIComponent(`Motion Design Inquiry — ${selectedTier.name} (${selectedTier.price})`);
+                        const body = encodeURIComponent(getBriefText(selectedTier));
+                        const a = document.createElement('a');
+                        a.href = `mailto:${STUDIO_EMAIL}?subject=${subj}&body=${body}`;
+                        a.click();
+                        setTimeout(() => {
+                            holdDone = false;
+                            holdFill.style.transition = 'width 0.35s ease';
+                            holdFill.style.width = '0%';
+                            holdLabel.textContent = 'Hold to Send Inquiry';
+                        }, 2000);
+                        return;
+                    }
+                    holdRAF = requestAnimationFrame(step);
+                }
+                holdRAF = requestAnimationFrame(step);
+            }
+            holdBtn.addEventListener('mousedown', startHold);
+            holdBtn.addEventListener('touchstart', startHold, { passive: true });
+            window.addEventListener('mouseup', cancelHold);
+            window.addEventListener('touchend', cancelHold);
+            holdBtn.addEventListener('mouseleave', cancelHold);
+
+            // --- 10) LIQUID HEART ---
+            const heartBtn = document.getElementById('liquidHeartBtn');
+            const heartCountEl = document.getElementById('heartCount');
+            const heartWaveGroup = document.getElementById('heartWaveGroup');
+            let heartCount = parseInt(storage.get('luminox_motion_hearts', '94'), 10);
+            if (isNaN(heartCount)) heartCount = 94;
+            let heartLevel = 0.52;
+            function updateHeart() {
+                heartCountEl.textContent = heartCount;
+                heartWaveGroup.style.transform = `translateY(${(18 - heartLevel * 18).toFixed(1)}px)`;
+            }
+            updateHeart();
+            heartBtn.addEventListener('click', () => {
+                heartCount++;
+                heartLevel = Math.min(1, heartLevel + 0.16);
+                if (heartLevel >= 1) setTimeout(() => { heartLevel = 0.7; updateHeart(); }, 480);
+                storage.set('luminox_motion_hearts', String(heartCount));
+                updateHeart();
+                heartBtn.classList.add('pop');
+                setTimeout(() => heartBtn.classList.remove('pop'), 240);
+                const colors = ['#f2bc79', '#e09650', '#8ea6d1', '#c7d5f0', '#2d364a'];
+                for (let i = 0; i < 8; i++) {
+                    const p = document.createElement('span');
+                    p.className = 'heart-particle';
+                    const ang = (Math.PI * 2 * i) / 8;
+                    p.style.left = '22px'; p.style.top = '50%';
+                    p.style.background = colors[i % colors.length];
+                    p.style.setProperty('--tx', (Math.cos(ang) * 32).toFixed(1) + 'px');
+                    p.style.setProperty('--ty', (Math.sin(ang) * 32).toFixed(1) + 'px');
+                    heartBtn.appendChild(p);
+                    setTimeout(() => p.remove(), 660);
+                }
+            });
+
+            // Scroll Reveal
+            const obs = new IntersectionObserver((entries, o) => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); o.unobserve(e.target); } });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+            // Smooth scroll fade-out for the sculptural roof canopy wave
+            const roofCanopy = document.getElementById('roofCanopy');
+            if (roofCanopy) {
+                function updateCanopyFade() {
+                    const y = window.scrollY || 0;
+                    const progress = Math.min(1, Math.max(0, y / 280));
+                    const op = 1 - progress;
+                    roofCanopy.style.opacity = op.toFixed(3);
+                    roofCanopy.style.transform = `translateY(${(-progress * 38).toFixed(1)}px)`;
+                }
+                window.addEventListener('scroll', updateCanopyFade, { passive: true });
+                updateCanopyFade();
+            }
+        });
+    </script>
+</body>
+</html>
